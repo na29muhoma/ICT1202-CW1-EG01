@@ -1,0 +1,1 @@
+echo "CONTRIBUTIONS: one statement from every member, written and committed by that member. Example: Contribution_Ruth. Leader
