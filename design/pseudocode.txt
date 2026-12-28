@@ -1,0 +1,1 @@
+echo "DESIGN:the pseudocode and flowchart. Aaron and Oscar:pseudocode writer and flowchart designer. Examples: pseudocode.text, flowchart.pdf" > design/README. txt
