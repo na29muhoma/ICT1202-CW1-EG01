@@ -1,0 +1,1 @@
+echo "TEST: a screenshot for every test row and every member's personal row. Fatumah and Aidah
