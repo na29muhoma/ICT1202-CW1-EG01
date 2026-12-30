@@ -1,0 +1,34 @@
+Project: SACCO Loan Guarantor Assessment System
+Case: 24,Version F
+Group: EG01
+Input Process Output table
+Input:
+          Loan amount(UGX)
+Process:
+	     Check whether the amount is within the permitted range.(50000 – 50000000)
+Output:
+            Error message if invalid.
+Input:
+          Number of guarantors offered.
+Process:
+	    Check whether the number of guarantors offered is with in the permitted range (0 – 10)
+Output:
+	    Error message if invalid.
+Input:
+	 Loan amount(UGX)
+Output:
+	   Determine the applicable loan band.
+Process:
+	     Number of guarantors required.
+Input:
+	   Number of guarantors offered.
+Process:
+	   Compare offered guarantors with the required guarantors.
+Output:
+	    ACCEPTED or REJECTED.
+Input:
+	 All valid inputs.
+Process:
+	    Display the assessment results.
+Output:
+	    Loan assessment slip showing loan amount, guarantors offered, guarantors required and a decision.
