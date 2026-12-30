@@ -2,7 +2,16 @@ Project: SACCO Loan Guarantor Assessment System
 Case: 24,Version F
 Group: EG01
 RULES
-RuleConditionResult1Loan is UGX50,000-1,000,0001 guarantor required2Loan is 1,000,001-5,000,0002 guarantors required3Loan is 5,000,001-20,000,0003 guarantors required4Loan is 20,000,001-50,000,0004 guarantors required5Offered guarantors >= required guarantorsACCEPTED6Offered guarantors < required guarantorsREJECTED7Loan <UGX 50,000      OR                   >UGX 50,000,000Invalid input8Guarantors < 0 OR > 10Invalid input
+
+1.  If  loan is UGX50,000 >= loan <= 1,000,000, 1 guarantor required.
+2.  If loan is 1,000,001 >= loan <= 5,000,000, 2 guarantors required.
+3.  If loan is 5,000,001 >= loan <= 20,000,000, 3 guarantors required.
+4.  If loan is 20,000,001>= loan <= 50,000,000, 4 guarantors required.
+5.  If offered guarantors >= required guarantors,  result: "ACCEPTED".
+6.  If offered guarantors < required guarantors, result: "REJECTED".
+7.  If loan <UGX 50,000  OR  loan >UGX 50,000,000, result: "Invalid input".
+8.  If guarantors offered < 0 OR > 10, result: "Invalid input".
+
 Additional rules:
 1. All inputs must be whole numbers.
 2. An invalid input must produce an error message.
