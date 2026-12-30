@@ -1,0 +1,25 @@
+INDIVIDUAL CONTRIBUTION STATEMENT
+
+Name: MUHWEZI OSCAR
+Registration Number: VU-BAE-2607-3455-EVE  
+Assigned Role: Flowchart Designer
+
+Work Completed
+I was responsible for designing the flowchart for the SACCO Loan Guarantor Assessment System (Case 24, Version F).
+
+My work involved:
+1. Studying the assigned business rules and IPO table to understand the program requirements.
+2. Designing a flowchart showing the complete program execution from START to END.
+3. Representing input operations, processing steps, decision-making points and output operations using the appropriate flowchart symbols.
+4. Including validation of the loan amount and the number of guarantors offered.
+5. Representing all four loan-amount bands and their corresponding guarantor requirements.
+6. Showing how the system determines whether a loan application is ACCEPTED or REJECTED.
+7. Ensuring that valid applications produce an assessment slip while invalid inputs produce error messages without an assessment slip.
+8. Reviewing the flowchart to ensure that its logic agrees with the assigned business rules and IPO table.
+
+Main GitHub Commit(s)
+6f3473b: Added a corrected Flowchart
+
+
+
+
