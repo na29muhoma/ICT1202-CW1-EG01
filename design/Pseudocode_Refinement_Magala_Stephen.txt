@@ -1,0 +1,103 @@
+VICTORIA UNIVERSITY, KAMPALA
+ICT1202 | Coursework One | EG01 | Case 24, Version F
+SACCO Loan Guarantor Assessment System
+REVIEW DRAFT: Reconciliation of the existing pseudocode with src/main.c.
+Review with the group and verify the logic before submitting or committing.
+
+START
+    CONSTANT BUSINESS_NAME = "EG01 SACCO"
+    CONSTANT GROUP_NUMBER = "EG01"
+    CONSTANT MIN_LOAN = 50000
+    CONSTANT MAX_LOAN = 50000000
+    CONSTANT MIN_OFFERED = 0
+    CONSTANT MAX_OFFERED = 10
+    CONSTANT BAND1_MAX = 1000000
+    CONSTANT BAND2_MAX = 5000000
+    CONSTANT BAND3_MAX = 20000000
+    CONSTANT BAND1_G = 1
+    CONSTANT BAND2_G = 2
+    CONSTANT BAND3_G = 3
+    CONSTANT BAND4_G = 4
+
+    DECLARE amount, offered, required, band AS INTEGER
+    DECLARE shortfall, maxSupported AS INTEGER
+    DECLARE decision, reference AS STRING
+    DECLARE rawLoan, rawOffered AS STRING
+
+    OUTPUT "SACCO Loan Guarantor Assessment System"
+    OUTPUT "Client:", BUSINESS_NAME
+    OUTPUT "Group:", GROUP_NUMBER
+
+    OUTPUT "Enter loan amount (UGX):"
+    INPUT rawLoan
+    IF rawLoan is not a valid whole number from MIN_LOAN to MAX_LOAN THEN
+        OUTPUT "Rejected: Loan amount must be a whole number from 50000 to 50000000 UGX."
+        END
+    END IF
+    SET amount = INTEGER(rawLoan)
+
+    OUTPUT "Enter number of guarantors offered:"
+    INPUT rawOffered
+    IF rawOffered is not a valid whole number from MIN_OFFERED to MAX_OFFERED THEN
+        OUTPUT "Rejected: Number of guarantors offered must be a whole number from 0 to 10."
+        END
+    END IF
+    SET offered = INTEGER(rawOffered)
+
+    IF amount <= BAND1_MAX THEN
+        SET band = 1
+        SET required = BAND1_G
+    ELSE IF amount <= BAND2_MAX THEN
+        SET band = 2
+        SET required = BAND2_G
+    ELSE IF amount <= BAND3_MAX THEN
+        SET band = 3
+        SET required = BAND3_G
+    ELSE
+        SET band = 4
+        SET required = BAND4_G
+    END IF
+
+    SET reference = GROUP_NUMBER + "-" + CURRENT_DATE_TIME("YYYYMMDD-HHMMSS")
+
+    IF offered >= required THEN
+        SET shortfall = 0
+        SET decision = "ACCEPTED"
+    ELSE
+        SET shortfall = required - offered
+        SET decision = "REJECTED (too few guarantors)"
+    END IF
+
+    IF offered >= BAND4_G THEN
+        SET maxSupported = MAX_LOAN
+    ELSE IF offered >= BAND3_G THEN
+        SET maxSupported = BAND3_MAX
+    ELSE IF offered >= BAND2_G THEN
+        SET maxSupported = BAND2_MAX
+    ELSE IF offered >= BAND1_G THEN
+        SET maxSupported = BAND1_MAX
+    ELSE
+        SET maxSupported = 0
+    END IF
+
+    OUTPUT "SACCO LOAN ASSESSMENT SLIP"
+    OUTPUT "Reference number:", reference
+    OUTPUT "Loan amount (UGX):", amount
+    OUTPUT "Loan band:", band
+    OUTPUT "Guarantors offered:", offered
+    OUTPUT "Guarantors required:", required
+    OUTPUT "Decision:", decision
+    OUTPUT "Guarantors to add:", shortfall
+    OUTPUT "Max loan (UGX):", maxSupported
+END
+
+Notes for review:
+- An END inside an input-validation branch terminates the entire program.
+- Validate the full input: reject fractional values and extra characters.
+  The C program reads an integer followed immediately by the newline.
+- Loan-band boundaries are inclusive at their upper limits.
+- The reference is a date/time label, not a guaranteed unique identifier.
+- A rejected valid application prints a slip; invalid input does not.
+- The maximum supported loan is zero if no guarantors are offered.
+- This draft describes features already implemented by the group's coders;
+  it does not claim authorship of their C code or Aaron's existing design.
