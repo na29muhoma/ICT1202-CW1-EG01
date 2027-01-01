@@ -1,0 +1,19 @@
+Name: Magala Stephen
+Reg. number: VU-BCS-2607-2154-EVE
+Group: EG01
+Case: 24, Version F
+Role: Pseudocode Writer
+GitHub username: stephenmagala400-dev
+
+What I produced:
+
+- Added an AI-assisted pseudocode refinement for group review, aligning the existing pseudocode with the C program, including reference number generation, guarantor shortfall and maximum supported loan calculation.
+- Compiled and executed the group's C program using Code::Blocks.
+- Successfully completed my assigned personal test, Row 4, and verified that the actual output matched the expected results.
+- Captured and uploaded my personal test screenshot to the group's GitHub repository.
+
+My main commits (short commit IDs):
+
+ebbc3b4 — Pseudocode refinement for Case 24 Version F
+
+eb50295 — add personal Row 4 test evidenceS
