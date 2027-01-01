@@ -1,0 +1,73 @@
+START
+CONSTANT MIN_LOAN ← 50000
+CONSTANT MAX_LOAN ← 50000000
+CONSTANT MIN_GUARANTORS ← 0
+CONSTANT MAX_GUARANTORS ← 10
+CONSTANT BAND_1_LIMIT ← 1000000
+CONSTANT BAND_2_LIMIT ← 5000000
+CONSTANT BAND_3_LIMIT ← 20000000
+CONSTANT BAND_1_REQUIRED ← 1
+CONSTANT BAND_2_REQUIRED ← 2
+CONSTANT BAND_3_REQUIRED ← 3
+CONSTANT BAND_4_REQUIRED ← 4
+
+DECLARE loanAmount, guarantorsOffered AS INTEGER
+DECLARE guarantorsRequired, shortfall AS INTEGER
+DECLARE decision, loanBand, summary AS STRING
+DECLARE rawLoan, rawGuarantors AS STRING
+
+OUTPUT "SACCO Loan Guarantor Assessment System"
+OUTPUT "Client: [Agreed SACCO business name]"
+OUTPUT "Group: EG01 - Case 24, Version F"
+
+OUTPUT "Enter loan amount in UGX:"
+INPUT rawLoan
+IF rawLoan is not a whole number in the range
+MIN_LOAN to MAX_LOAN THEN
+OUTPUT "Error: Loan must be 50,000 to 50,000,000 UGX."
+END
+END IF
+loanAmount ← INTEGER(rawLoan)
+
+OUTPUT "Enter number of guarantors offered:"
+INPUT rawGuarantors
+IF rawGuarantors is not a whole number in the range
+MIN_GUARANTORS to MAX_GUARANTORS THEN
+OUTPUT "Error: Guarantors must be a whole number from 0 to 10."
+END
+END IF
+guarantorsOffered ← INTEGER(rawGuarantors)
+
+IF loanAmount <= BAND_1_LIMIT THEN
+guarantorsRequired ← BAND_1_REQUIRED
+loanBand ← "Band 1"
+ELSE IF loanAmount <= BAND_2_LIMIT THEN
+guarantorsRequired ← BAND_2_REQUIRED
+loanBand ← "Band 2"
+ELSE IF loanAmount <= BAND_3_LIMIT THEN
+guarantorsRequired ← BAND_3_REQUIRED
+loanBand ← "Band 3"
+ELSE
+guarantorsRequired ← BAND_4_REQUIRED
+loanBand ← "Band 4"
+END IF
+
+IF guarantorsOffered >= guarantorsRequired THEN
+decision ← "ACCEPTED"
+shortfall ← 0
+summary ← "Guarantor requirement satisfied"
+ELSE
+decision ← "REJECTED"
+shortfall ← guarantorsRequired - guarantorsOffered
+summary ← "Too few guarantors"
+END IF
+
+OUTPUT "LOAN ASSESSMENT SLIP"
+OUTPUT "Loan amount (UGX):", loanAmount
+OUTPUT "Loan band:", loanBand
+OUTPUT "Guarantors offered:", guarantorsOffered
+OUTPUT "Guarantors required:", guarantorsRequired
+OUTPUT "Decision:", decision
+OUTPUT "Additional guarantors needed:", shortfall
+OUTPUT "Summary:", summary
+END
