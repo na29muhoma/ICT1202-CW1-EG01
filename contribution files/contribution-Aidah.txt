@@ -1,0 +1,8 @@
+Name: NALUYIMA AIDAH
+Registration number: VU-BIT-2607-1461-EVE
+Assigned role:Testers and documentors
+
+i contributed to the group project by testing the functionality of the program to assess its correctness and ensure that it performed as
+expected.i carried out the relevant tests observed the program's outputs and verified the functionality. i also contributed
+to the documention process by organising and preserving the screenshots as support evidence for the project's testing 
+activities.
