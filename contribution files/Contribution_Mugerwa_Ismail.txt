@@ -1,0 +1,66 @@
+na29muhoma
+ICT1202-CW1-EG01
+Repository navigation
+Code
+Issues
+Pull requests
+Agents
+Actions
+Projects
+Wiki
+Security and quality
+Insights
+Settings
+Files
+Go to file
+t
+T
+README
+analysis
+contribution files
+CONTRIBUTION_Oscar.txt
+Contribution -Ruth Esther.txt
+contribution.txt
+design
+src
+tests
+README.md
+README.rar
+sacco-loan.c
+sacco-loan.exe
+ICT1202-CW1-EG01/contribution files
+/
+Mugerwa_Ismail.txt
+in
+main
+
+Edit
+
+Preview
+Indent mode
+
+Spaces
+Indent size
+
+2
+Line wrap mode
+
+No wrap
+Editing Mugerwa_Ismail.txt file contents
+1
+2
+3
+4
+5
+6
+7
+8
+Name: Mugerwa Ismail
+Registration number: VU-BSF-2607-2245-EVE
+GitHub username: ismam01
+Group: EG01
+
+My contribution:
+- Added the C++ source file src/ict1202_cw1_eg01.cpp to the repository.
+- Merged the group's latest changes and pushed them to GitHub.
+Use Control + Shift + m to toggle the tab key moving focus. Alternatively, use esc then tab to move to the next interactive element on the page.
